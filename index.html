@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Resistencias - Ing. Eléctrica</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .tab {
+            display: none;
+            padding: 15px;
+        }
+
+        .tab.active {
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+            background-color: #3498db;
+            border-radius: 5px;
+        }
+
+        .tabs button {
+            padding: 10px 20px;
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .tabs button.active {
+            background-color: #2980b9;
+            border-radius: 5px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .colors {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .color-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .color-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-bottom: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .resistor-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            height: 50px;
+        }
+
+        .resistor-band {
+            width: 20px;
+            height: 50px;
+            margin: 0 2px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Resistencias</h1>
+
+        <div class="tabs">
+            <button class="active" onclick="openTab('serie')">Serie</button>
+            <button onclick="openTab('paralelo')">Paralelo</button>
+            <button onclick="openTab('colores')">Código de Colores</button>
+        </div>
+
+        <!-- Resistencias en Serie -->
+        <div id="serie" class="tab active">
+            <h2>Resistencias en Serie</h2>
+            <div class="input-group">
+                <label for="resistenciasSerie">Resistencias (separadas por coma):</label>
+                <input type="text" id="resistenciasSerie" placeholder="Ej: 100, 200, 300">
+            </div>
+            <button onclick="calcularSerie()">Calcular</button>
+            <div id="resultado">Resultado: </div>
+        </div>
+
+        <!-- Resistencias en Paralelo -->
+        <div id="paralelo" class="tab">
+            <h2>Resistencias en Paralelo</h2>
+            <div class="input-group">
+                <label for="resistenciasParalelo">Resistencias (separadas por coma):</label>
+                <input type="text" id="resistenciasParalelo" placeholder="Ej: 100, 200, 300">
+            </div>
+            <button onclick="calcularParalelo()">Calcular</button>
+            <div id="resultado">Resultado: </div>
+        </div>
+
+        <!-- Código de Colores -->
+        <div id="colores" class="tab">
+            <h2>Código de Colores</h2>
+            <div class="resistor-diagram" id="resistorDiagram">
+                <div class="resistor-band" id="banda1" style="background-color: brown;"></div>
+                <div class="resistor-band" id="banda2" style="background-color: black;"></div>
+                <div class="resistor-band" id="banda3" style="background-color: red;"></div>
+                <div class="resistor-band" id="banda4" style="background-color: gold;"></div>
+            </div>
+            <div class="colors">
+                <div class="color-option" onclick="selectColor(1, 'black')"><div class="color-box" style="background-color: black;"></div><small>Negro</small></div>
+                <div class="color-option" onclick="selectColor(1, 'brown')"><div class="color-box" style="background-color: brown;"></div><small>Marrón</small></div>
+                <div class="color-option" onclick="selectColor(1, 'red')"><div class="color-box" style="background-color: red;"></div><small>Rojo</small></div>
+                <div class="color-option" onclick="selectColor(1, 'orange')"><div class="color-box" style="background-color: orange;"></div><small>Naranja</small></div>
+                <div class="color-option" onclick="selectColor(1, 'yellow')"><div class="color-box" style="background-color: yellow;"></div><small>Amarillo</small></div>
+                <div class="color-option" onclick="selectColor(1, 'green')"><div class="color-box" style="background-color: green;"></div><small>Verde</small></div>
+                <div class="color-option" onclick="selectColor(1, 'blue')"><div class="color-box" style="background-color: blue;"></div><small>Azul</small></div>
+                <div class="color-option" onclick="selectColor(1, 'violet')"><div class="color-box" style="background-color: violet;"></div><small>Violeta</small></div>
+                <div class="color-option" onclick="selectColor(1, 'gray')"><div class="color-box" style="background-color: gray;"></div><small>Gris</small></div>
+                <div class="color-option" onclick="selectColor(1, 'white')"><div class="color-box" style="background-color: white; border: 1px solid #ccc;"></div><small>Blanco</small></div>
+                <div class="color-option" onclick="selectColor(1, 'gold')"><div class="color-box" style="background-color: gold;"></div><small>Dorado</small></div>
+                <div class="color-option" onclick="selectColor(1, 'silver')"><div class="color-box" style="background-color: silver;"></div><small>Plateado</small></div>
+            </div>
+            <div class="colors">
+                <div class="color-option" onclick="selectColor(2, 'black')"><div class="color-box" style="background-color: black;"></div><small>Negro</small></div>
+                <div class="color-option" onclick="selectColor(2, 'brown')"><div class="color-box" style="background-color: brown;"></div><small>Marrón</small></div>
+                <div class="color-option" onclick="selectColor(2, 'red')"><div class="color-box" style="background-color: red;"></div><small>Rojo</small></div>
+                <div class="color-option" onclick="selectColor(2, 'orange')"><div class="color-box" style="background-color: orange;"></div><small>Naranja</small></div>
+                <div class="color-option" onclick="selectColor(2, 'yellow')"><div class="color-box" style="background-color: yellow;"></div><small>Amarillo</small></div>
+                <div class="color-option" onclick="selectColor(2, 'green')"><div class="color-box" style="background-color: green;"></div><small>Verde</small></div>
+                <div class="color-option" onclick="selectColor(2, 'blue')"><div class="color-box" style="background-color: blue;"></div><small>Azul</small></div>
+                <div class="color-option" onclick="selectColor(2, 'violet')"><div class="color-box" style="background-color: violet;"></div><small>Violeta</small></div>
+                <div class="color-option" onclick="selectColor(2, 'gray')"><div class="color-box" style="background-color: gray;"></div><small>Gris</small></div>
+                <div class="color-option" onclick="selectColor(2, 'white')"><div class="color-box" style="background-color: white; border: 1px solid #ccc;"></div><small>Blanco</small></div>
+            </div>
+            <div class="colors">
+                <div class="color-option" onclick="selectColor(3, 'black')"><div class="color-box" style="background-color: black;"></div><small>Negro</small></div>
+                <div class="color-option" onclick="selectColor(3, 'brown')"><div class="color-box" style="background-color: brown;"></div><small>Marrón</small></div>
+                <div class="color-option" onclick="selectColor(3, 'red')"><div class="color-box" style="background-color: red;"></div><small>Rojo</small></div>
+                <div class="color-option" onclick="selectColor(3, 'orange')"><div class="color-box" style="background-color: orange;"></div><small>Naranja</small></div>
+                <div class="color-option" onclick="selectColor(3, 'yellow')"><div class="color-box" style="background-color: yellow;"></div><small>Amarillo</small></div>
+                <div class="color-option" onclick="selectColor(3, 'green')"><div class="color-box" style="background-color: green;"></div><small>Verde</small></div>
+                <div class="color-option" onclick="selectColor(3, 'blue')"><div class="color-box" style="background-color: blue;"></div><small>Azul</small></div>
+                <div class="color-option" onclick="selectColor(3, 'violet')"><div class="color-box" style="background-color: violet;"></div><small>Violeta</small></div>
+                <div class="color-option" onclick="selectColor(3, 'gray')"><div class="color-box" style="background-color: gray;"></div><small>Gris</small></div>
+                <div class="color-option" onclick="selectColor(3, 'white')"><div class="color-box" style="background-color: white; border: 1px solid #ccc;"></div><small>Blanco</small></div>
+                <div class="color-option" onclick="selectColor(3, 'gold')"><div class="color-box" style="background-color: gold;"></div><small>Dorado</small></div>
+                <div class="color-option" onclick="selectColor(3, 'silver')"><div class="color-box" style="background-color: silver;"></div><small>Plateado</small></div>
+            </div>
+            <div class="colors">
+                <div class="color-option" onclick="selectColor(4, 'gold')"><div class="color-box" style="background-color: gold;"></div><small>Dorado</small></div>
+                <div class="color-option" onclick="selectColor(4, 'silver')"><div class="color-box" style="background-color: silver;"></div><small>Plateado</small></div>
+            </div>
+            <button onclick="calcularValorResistencia()">Calcular Valor</button>
+            <div id="resultado">Valor: </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabName) {
+            const tabs = document.getElementsByClassName('tab');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            const tabButtons = document.getElementsByClassName('tabs')[0].getElementsByTagName('button');
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove('active');
+            }
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function calcularSerie() {
+            const input = document.getElementById('resistenciasSerie').value;
+            const resistencias = input.split(',').map(r => parseFloat(r.trim()));
+            const equivalente = resistencias.reduce((sum, r) => sum + r, 0);
+            document.getElementById('resultado').textContent = `Resistencia equivalente en serie: ${equivalente} Ω`;
+        }
+
+        function calcularParalelo() {
+            const input = document.getElementById('resistenciasParalelo').value;
+            const resistencias = input.split(',').map(r => parseFloat(r.trim()));
+            const equivalente = 1 / resistencias.reduce((sum, r) => sum + 1/r, 0);
+            document.getElementById('resultado').textContent = `Resistencia equivalente en paralelo: ${equivalente.toFixed(2)} Ω`;
+        }
+
+        function selectColor(banda, color) {
+            document.getElementById(`banda${banda}`).style.backgroundColor = color;
+        }
+
+        function calcularValorResistencia() {
+            const colores = {
+                'black': 0,
+                'brown': 1,
+                'red': 2,
+                'orange': 3,
+                'yellow': 4,
+                'green': 5,
+                'blue': 6,
+                'violet': 7,
+                'gray': 8,
+                'white': 9,
+                'gold': 0.1,
+                'silver': 0.01
+            };
+
+            const banda1 = document.getElementById('banda1').style.backgroundColor;
+            const banda2 = document.getElementById('banda2').style.backgroundColor;
+            const banda3 = document.getElementById('banda3').style.backgroundColor;
+            const banda4 = document.getElementById('banda4').style.backgroundColor;
+
+            // Extraer el nombre del color (ej: "rgb(165, 42, 42)" -> "brown")
+            const getColorName = (rgb) => {
+                const colorMap = {
+                    'rgb(0, 0, 0)': 'black',
+                    'rgb(165, 42, 42)': 'brown',
+                    'rgb(255, 0, 0)': 'red',
+                    'rgb(255, 165, 0)': 'orange',
+                    'rgb(255, 255, 0)': 'yellow',
+                    'rgb(0, 128, 0)': 'green',
+                    'rgb(0, 0, 255)': 'blue',
+                    'rgb(128, 0, 128)': 'violet',
+                    'rgb(128, 128, 128)': 'gray',
+                    'rgb(255, 255, 255)': 'white',
+                    'rgb(218, 165, 32)': 'gold',
+                    'rgb(192, 192, 192)': 'silver'
+                };
+                return colorMap[rgb] || 'black';
+            };
+
+            const c1 = colores[getColorName(banda1)];
+            const c2 = colores[getColorName(banda2)];
+            const c3 = colores[getColorName(banda3)];
+            const tolerancia = getColorName(banda4) === 'gold' ? '±5%' : '±10%';
+
+            const valor = (c1 * 10 + c2) * Math.pow(10, c3);
+            document.getElementById('resultado').textContent = `Valor: ${valor} Ω ${tolerancia}`;
+        }
+    </script>
+</body>
+</html>
+
